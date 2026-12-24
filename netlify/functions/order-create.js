@@ -26,7 +26,7 @@ function cleanCustomer(c) {
   const gov = SHOP.GOVERNORATES.find(g => g.id === c.gov);
   const out = { name: clean(c.name, 80), phone: egyptMobile(c.phone), address: clean(c.address, 300) };
   if (!gov || out.name.length < 3 || !out.phone || out.address.length < 5) return null;
-  return { ...out, gov: gov.local ? "aswan" : "other", govName: gov.ar };
+  return { ...out, gov: gov.id, govName: gov.ar };
 }
 
 function newRef() {

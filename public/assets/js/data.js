@@ -16,7 +16,7 @@ const BRANDS = [
 ];
 
 // Real customer reviews only. The reviews section stays hidden while this list is empty.
-// Example: { name: "Mariam A.", city: { en: "Aswan", ar: "أسوان" }, en: "…", ar: "…" },
+// Example: { name: "Mariam A.", city: { en: "Cairo", ar: "القاهرة" }, en: "…", ar: "…" },
 const TESTIMONIALS = [];
 
 /* ---------- The collection ----------
