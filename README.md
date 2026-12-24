@@ -1,6 +1,6 @@
 # Atr · Maison de Parfum
 
-A bilingual (العربية / English) perfume store website, based in Aswan and delivering across Egypt (prices in EGP), built on the Atr brand identity: "Heritage in every drop. · إرثٌ في كل قطرة". The website is the `public/` folder: open `public/index.html` in any browser; no install or build step. Only `public/` is published; the payment server code is in `netlify/functions/`.
+A bilingual (العربية / English) perfume store website, delivering all over Egypt (prices in EGP), built on the Atr brand identity: "Heritage in every drop. · إرثٌ في كل قطرة". The website is the `public/` folder: open `public/index.html` in any browser; no install or build step. Only `public/` is published; the payment server code is in `netlify/functions/`.
 
 ## Features
 - **Arabic first, always bilingual**: the site opens in Arabic (right to left) and switches to English; the choice is remembered. The tagline is always shown in both languages.
@@ -16,7 +16,7 @@ A bilingual (العربية / English) perfume store website, based in Aswan and
 - Mobile first: bottom navigation bar, bottom-sheet photo viewer, large tap targets, keyboard and screen-reader friendly, respects reduced motion.
 
 - **Cart**: add products from the photo viewer, change quantities, see the free-delivery progress (free over EGP 2,000). The cart is saved in the customer's browser.
-- **Ordering**: the cart has one button, **Checkout** (إتمام الطلب). The checkout asks for name, mobile (Arabic digits accepted), governorate, address and an optional discount code, then opens WhatsApp with the whole order already written: products with brand and code, quantities, prices (or "price on request"), item count, delivery fee, "Payment: InstaPay", an order number such as `ATR-261106-3784` and the customer's details. The customer presses Send in WhatsApp (WhatsApp never lets a website send for them).
+- **Ordering**: the cart has one button, **Checkout** (إتمام الطلب). The checkout asks for name, mobile (Arabic digits accepted), governorate, address and an optional discount code, then opens WhatsApp with the whole order already written: products with brand and code, quantities, prices (or "price on request"), item count, delivery fee, an order number such as `ATR-261106-3784` and the customer's details. The customer presses Send in WhatsApp (WhatsApp never lets a website send for them).
 - **Checkout** with name, Egyptian mobile number, governorate (all 27) and address, and two ways to pay:
   - **Card (Visa / Mastercard) through Paymob**: the customer pays on Paymob's secure page; card details never touch this site.
   - **Order on WhatsApp**: the full order (items, references, prices, delivery, customer details and an order number such as `ATR-261104-2180`) is sent to the store's WhatsApp to agree payment and delivery.
@@ -24,23 +24,18 @@ A bilingual (العربية / English) perfume store website, based in Aswan and
 ## Prices and delivery
 Prices and delivery fees live in `public/assets/js/shop.js`, which is read by both the website and the payment server, so a customer cannot change a price in the browser.
 - `PRICES`: one line per product, by its photo reference, in Egyptian pounds, e.g. `AS01: 1850,`. A product without a price shows "Price on request"; it can still be ordered on WhatsApp but not paid by card.
-- `DELIVERY`: `freeFrom` (2000), `aswan` (EGP 50, local, 1–2 working days) and `other` (EGP 100, 2–4 days) fees. While a fee is `null`, it is agreed on WhatsApp and card payment is not offered below the free-delivery amount.
+- `DELIVERY`: `freeFrom` (2000), one `fee` for every governorate (EGP 100, 2–4 working days). While the fee is `null`, it is agreed on WhatsApp and card payment is not offered below the free-delivery amount.
 
-## Payment by InstaPay
-Customers pay by **InstaPay**; an order is confirmed once they send the transfer screenshot in WhatsApp.
-
-- **Your InstaPay details**: set `INSTAPAY.address` (your InstaPay address such as `atr@instapay`, or the mobile number linked to InstaPay) and optionally `INSTAPAY.accountName` in `public/assets/js/shop.js`. The order screen then shows the address with a Copy button. While it is empty, customers are told the details will be sent in the WhatsApp chat.
-- **On the site**: the cart, the order screen and the checkout explain the three steps (send the order on WhatsApp → transfer the total including delivery by InstaPay → send the screenshot), and the WhatsApp message says "Payment: InstaPay". The terms page states that orders are confirmed after payment, refunds go back by InstaPay, and that the shop never asks for passwords or OTP codes.
-- **Quick replies for WhatsApp Business** (manual flow): the order arrives with the customer's details, so `/2` sends the total including delivery and the InstaPay details and asks for the screenshot, and `/3` confirms the order after you see the money arrive in the InstaPay app. `/1` (asking for name and address) is only needed when a customer writes without using the website.
-- **With the WhatsApp assistant on**, it does the same automatically: after the customer confirms their details it sends the exact total and the InstaPay address, waits for the screenshot (reminding them if they send text instead), then thanks them and alerts you to check the payment in the InstaPay app. The order's status goes `awaiting_payment` → `payment_sent`.
+## Payment
+The website takes no payment itself unless card payment is switched on (see below). The customer sends the order on WhatsApp, and the store confirms the total and agrees how to pay in the chat.
 
 ## WhatsApp order assistant
 An automatic assistant on the store's WhatsApp number that handles orders from the cart:
 
 1. The customer completes the **checkout**. The site saves the order and their details on the server (`order-create`) and opens WhatsApp with a short message holding the order number; the customer presses Send. Because the details are already known, the assistant goes straight to the summary (step 4); orders without details go through steps 2–3.
 2. The assistant (`whatsapp-webhook`) replies with the **order details** and the buttons **✅ Confirm order · ✏️ Edit order · ❌ Cancel** (typing "تأكيد" / "confirm" or "إلغاء" / "cancel" also works).
-3. After Confirm it asks, one at a time: **full name** → governorate with the buttons **📍 In Aswan · 🚚 Other governorate** (sets the EGP 50 / 100 delivery fee) → **detailed address** (area, street, building, floor, flat, landmark) → **mobile** with **📱 This WhatsApp number · ☎️ Another number** (Egyptian numbers are checked, Arabic digits accepted).
-4. It shows a **summary with the total** and **✅ Confirm & pay · ✏️ Edit details**; then it sends the **InstaPay** total and address and waits for the transfer screenshot (see "Payment by InstaPay"). When the screenshot arrives the customer gets the delivery time and you get the whole order as an alert (Telegram, see the Paymob section, and Netlify's function log). The order is stored with the status `confirmed`.
+3. After Confirm it asks, one at a time: **full name** → **governorate** (typed; delivery is the same everywhere) → **detailed address** (area, street, building, floor, flat, landmark) → **mobile** with **📱 This WhatsApp number · ☎️ Another number** (Egyptian numbers are checked, Arabic digits accepted).
+4. It shows a **summary with the total** and **✅ Confirm order · ✏️ Edit details**; after confirming, the customer gets the delivery time and you get the whole order as an alert (Telegram, see the Paymob section, and Netlify's function log). The order is stored with the status `confirmed`.
 
 People who just chat get a short welcome at most once a day, and every message is forwarded to you. It replies in Arabic or English, matching the language the customer used on the site. Orders and conversations are kept in Netlify Blobs (built into Netlify; the `@netlify/blobs` package in `package.json` is installed automatically).
 
@@ -60,7 +55,7 @@ Until it is switched on, the cart button sends the full order as a ready-written
 Cost: the assistant only replies to customers who wrote first, which WhatsApp does not charge for. Security: every delivery from Meta is checked with the app secret (HMAC-SHA256), repeated deliveries are ignored, and `order-create` accepts only your own site, valid product codes and at most 10 orders per visitor in 10 minutes.
 
 ## Card payments with Paymob
-Card payment needs a Paymob merchant account and a small server function (already written in `netlify/functions/`), because the Paymob secret key must never be inside the website. Until it is switched on (`cardEnabled`), the checkout shows InstaPay as the only payment method.
+Card payment needs a Paymob merchant account and a small server function (already written in `netlify/functions/`), because the Paymob secret key must never be inside the website. Until it is switched on (`cardEnabled`), the checkout only offers ordering on WhatsApp.
 
 1. **Paymob account**: sign up at paymob.com and complete verification (commercial register, tax card, bank account). Start in **test mode**.
 2. **Keys** (Paymob dashboard): the **Secret key**, **Public key** and **HMAC secret** (Settings → Account info), and the **Integration ID** of your card payment integration (Developers → Payment integrations).

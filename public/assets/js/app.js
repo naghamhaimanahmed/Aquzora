@@ -124,7 +124,7 @@
     if (!it) { $(".hero__art").hidden = true; return; }
     const img = $("#heroImg");
     // index.html already names the hero photo so the browser fetches it first; update it only if HERO_PHOTO changes
-    if (img.dataset.code !== it.code) { $("#heroWebp").srcset = galSrc(it, "full", "webp"); img.src = galSrc(it); img.dataset.code = it.code; }
+    if (img.dataset.code !== it.code) { $("#heroWebp").srcset = `${galSrc(it, "thumb", "webp")} 480w, ${galSrc(it, "full", "webp")} 1000w`; img.src = galSrc(it); img.dataset.code = it.code; }
     img.alt = galTitle(it);
     $("#heroArch").setAttribute("aria-label", `${t("hero.view")}: ${galTitle(it)}`);
     $("#heroName").textContent = galTitle(it);
@@ -145,7 +145,7 @@
 
   function renderGallery() {
     const list = galList(), shown = list.slice(0, state.gal.shown);
-    $("#gal").innerHTML = shown.map((it, i) => `<button class="gal__item" data-gal="${i}" aria-label="${t("gal.view")}: ${esc(galTitle(it))}">
+    $("#gal").innerHTML = shown.map((it, i) => `<button class="gal__item" data-gal="${i}">
       ${it.type === "set" ? `<span class="ribbon">${t("gal.type.set")}</span>` : ""}
       <span class="gal__img">${pic(it, "thumb", `alt="${esc(galTitle(it))}" width="480" height="480" loading="lazy" decoding="async"`)}</span>
       <span class="gal__cap"><strong>${esc(galTitle(it))}</strong><small>${esc([galSub(it), sizeLabel(detailsOf(it.code))].filter(Boolean).join(" · "))}</small><span class="gal__price ${SHOP.priceOf(it.code) === null ? "is-ask" : ""}">${priceLabel(it.code)}</span></span>
@@ -229,6 +229,7 @@
   function renderCounts() {
     const n = cartCount();
     $$("[data-count='cart']").forEach(el => { el.textContent = n; el.hidden = !n; });
+    $(".header [data-cart-open]").setAttribute("aria-label", n ? `${t("cart.open")} (${n})` : t("cart.open"));
   }
 
   function renderCart() {
@@ -267,7 +268,7 @@
       <div class="sum"><span>${t("cart.delivery")}</span><span>${delivery}</span></div>
       ${q.unpriced ? `<p class="cart-note">${t("cart.unpricedNote")}</p>` : ""}
       <button class="btn btn--gold btn--block" data-checkout>${t("cart.checkout")}</button>
-      <p class="cart-wa-note">💳 ${t("cart.payNote")}</p>`;
+      <p class="cart-wa-note">💬 ${t("cart.payNote")}</p>`;
   }
 
   /* ---------- checkout ---------- */
@@ -288,7 +289,7 @@
     if (!SHOP.PAYMENT.cardEnabled) return "co.cardSoon";
     if (q.unpriced) return "co.cardUnpriced";
     if (gov && q.total === null) return "co.cardDelivery";
-    if (!gov && q.subtotal < SHOP.DELIVERY.freeFrom && SHOP.DELIVERY.aswan === null && SHOP.DELIVERY.other === null) return "co.cardDelivery";
+    if (!gov && q.subtotal < SHOP.DELIVERY.freeFrom && SHOP.DELIVERY.fee === null) return "co.cardDelivery";
     return "";
   }
 
@@ -371,7 +372,7 @@
     if (c || q.delivery === 0) out.push(`${t("cart.delivery")}: ${q.delivery === 0 ? t("cart.free") : q.delivery !== null ? money(q.delivery) : t("cart.onWa")}`);
     if (q.total !== null) out.push(`${t("cart.total")}: ${money(q.total)}`);
     if (c && c.code) out.push(`${t("wa.code")}: ${c.code}`);
-    out.push(t("wa.pay"), "", `${t("wa.orderRef")}: ${ref}`);
+    out.push("", `${t("wa.orderRef")}: ${ref}`);
     if (c) out.push(`${t("wa.name")}: ${c.name}`, `${t("wa.phone")}: ${c.phone}`, `${t("wa.gov")}: ${gov ? L(gov) : ""}`, `${t("wa.address")}: ${c.address}`);
     return out.join("\n");
   }
@@ -384,8 +385,7 @@
     return true;
   }
   // With the WhatsApp assistant on: save the order (and the customer's details) on the server,
-  // then open WhatsApp with the order number; the assistant replies there with the summary
-  // and the InstaPay instructions.
+  // then open WhatsApp with the order number; the assistant replies there with the summary.
   async function orderViaAssistant(customer) {
     const tab = window.open("", "_blank"); // opened now, while the tap still counts, filled in below
     const lines = cartLines();
@@ -407,21 +407,9 @@
     if (tab) orderSentScreen(ref, text);
     else $("#modalContent").innerHTML = `<div class="done"><div class="done__icon">${WA_ICON}</div>
       <h3 id="modalTitle">${t("co.readyTitle")}</h3><p>${t("co.readySub", { ref: `<bdi>${esc(ref)}</bdi>` })}</p>
-      ${instapayBox()}
           <a class="btn btn--wa" data-wa-order href="${esc(waHref(text))}" target="_blank" rel="noopener">${WA_ICON}${t("co.send")}</a>
       <button class="link" data-close>${t("co.continue")}</button></div>`;
     openLayer($("#modal"));
-  }
-
-  // How to pay by InstaPay, shown after the order is sent (address and name from shop.js)
-  function instapayBox() {
-    const ip = SHOP.INSTAPAY || {};
-    const addr = cleanText(ip.address, 80), name = cleanText(ip.accountName, 80);
-    const target = addr
-      ? `${t("ip.step2")}<span class="ip__addr"><bdi dir="ltr">${esc(addr)}</bdi><button class="ip__copy" data-copy="${esc(addr)}">${t("ip.copy")}</button></span>${name ? `<small>${t("ip.name")}: ${esc(name)}</small>` : ""}`
-      : t("ip.step2Later");
-    return `<div class="ip"><p class="ip__title">💳 ${t("ip.title")}</p>
-      <ol><li>${t("ip.step1")}</li><li>${target}</li><li>${t("ip.step3")}</li></ol></div>`;
   }
 
   function orderSentScreen(ref, text) {
@@ -429,7 +417,6 @@
       <div class="done__icon">${WA_ICON}</div>
       <h3 id="modalTitle">${t("wa.sentTitle")}</h3>
       <p>${t("wa.sentSub", { ref: `<bdi>${esc(ref)}</bdi>` })}</p>
-      ${instapayBox()}
       <a class="btn btn--wa" href="${esc(waHref(text))}" target="_blank" rel="noopener">${WA_ICON}${t("wa.openAgain")}</a>
       <button class="link" data-close>${t("co.continue")}</button></div>`;
   }
@@ -460,7 +447,6 @@
         <div class="done__icon">${WA_ICON}</div>
         <h3 id="modalTitle">${t("co.readyTitle")}</h3>
         <p>${t("co.readySub", { ref: `<bdi>${ref}</bdi>` })}</p>
-        ${instapayBox()}
           <a class="btn btn--wa" data-wa-order href="${esc(waHref(text))}" target="_blank" rel="noopener">${WA_ICON}${t("co.send")}</a>
         <button class="link" data-close>${t("co.continue")}</button></div>`;
       return;
@@ -596,11 +582,6 @@
     if (d.qty) { setQty(d.qty, (state.cart[d.qty] || 0) + +d.d); return; }
     if (d.remove) { setQty(d.remove, 0); return; }
     if ("checkout" in d) { checkout(); return; }
-    if (d.copy) { // copy the InstaPay address
-      const done = () => { el.textContent = t("ip.copied"); setTimeout(() => { el.textContent = t("ip.copy"); }, 1600); };
-      if (navigator.clipboard) navigator.clipboard.writeText(d.copy).then(done, () => {});
-      return;
-    }
     if ("waOrder" in d) { clearCart(); setTimeout(() => closeLayer(), 300); return; } // the link itself opens WhatsApp
     if ("waContact" in d || "galAsk" in d) return; // plain links to WhatsApp
   });
@@ -608,6 +589,14 @@
   $("#overlay").addEventListener("click", () => closeLayer());
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") { closeLayer(); closeMenu(); }
+    // Tab stays inside an open window (cart, product, checkout, search) instead of reaching the page behind it
+    if (e.key === "Tab" && openEl) {
+      const items = $$("a[href], button, input, select, textarea", openEl).filter(x => !x.disabled && x.getClientRects().length);
+      const first = items[0], last = items[items.length - 1], inside = openEl.contains(document.activeElement);
+      if (first && (e.shiftKey ? !inside || document.activeElement === first : !inside || document.activeElement === last)) {
+        e.preventDefault(); (e.shiftKey ? last : first).focus();
+      }
+    }
     if (galOpen() && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
       const fwd = (e.key === "ArrowRight") !== (state.lang === "ar");
       galView(state.gal.at + (fwd ? 1 : -1));
@@ -682,8 +671,10 @@
       v.replaceChildren(...sources);
       v.load();
     };
-    const poster = () => { v.poster = `${phone.matches ? v.dataset.mobile : v.dataset.desktop}-poster.webp`; };
-    poster();
+    let near = !("IntersectionObserver" in window);
+    const poster = () => { if (near) v.poster = `${phone.matches ? v.dataset.mobile : v.dataset.desktop}-poster.webp`; };
+    if (near) poster();
+    else new IntersectionObserver(([e], io) => { if (e.isIntersecting) { near = true; poster(); io.disconnect(); } }, { rootMargin: "600px 0px" }).observe(v);
     phone.addEventListener("change", () => { poster(); if (loaded) { load(); if (visible) v.play().catch(() => {}); } });
     if (still || !("IntersectionObserver" in window)) return;
     new IntersectionObserver(([e]) => {

@@ -81,21 +81,11 @@ const SHOP = {
   // and card payment is not offered.
   DELIVERY: {
     freeFrom: 2000,
-    aswan: 50,     // delivery inside Aswan, where the store is (1–2 working days)
-    other: 100     // all other governorates (2–4 days)
+    fee: 100       // the same for every governorate in Egypt (2–4 working days)
   },
 
   // Card payments through Paymob (see README → "Card payments with Paymob").
   // Turn on only after the Paymob keys are set on the server.
-  // InstaPay: how customers pay. An order is confirmed once the customer sends the transfer
-  // screenshot in WhatsApp. Put your InstaPay address (e.g. "atr@instapay") or the mobile
-  // number linked to InstaPay, and optionally the account holder's name as InstaPay shows it.
-  // While address is empty, customers are told the details will be sent in the WhatsApp chat.
-  INSTAPAY: {
-    address: "",
-    accountName: ""
-  },
-
   // The automatic WhatsApp assistant (see README → "WhatsApp order assistant").
   // Turn on only after it is connected to the WhatsApp Business Platform.
   WHATSAPP_BOT: {
@@ -109,9 +99,8 @@ const SHOP = {
     verifyEndpoint: "/.netlify/functions/paymob-verify"
   },
 
-  // The 27 governorates of Egypt, Aswan (home, "local" delivery fee) first.
+  // The 27 governorates of Egypt.
   GOVERNORATES: [
-    { id: "aswan", en: "Aswan", ar: "أسوان", local: true },
     { id: "cairo", en: "Cairo", ar: "القاهرة" },
     { id: "giza", en: "Giza", ar: "الجيزة" },
     { id: "alexandria", en: "Alexandria", ar: "الإسكندرية" },
@@ -133,6 +122,7 @@ const SHOP = {
     { id: "sohag", en: "Sohag", ar: "سوهاج" },
     { id: "qena", en: "Qena", ar: "قنا" },
     { id: "luxor", en: "Luxor", ar: "الأقصر" },
+    { id: "aswan", en: "Aswan", ar: "أسوان" },
     { id: "red-sea", en: "Red Sea", ar: "البحر الأحمر" },
     { id: "new-valley", en: "New Valley", ar: "الوادي الجديد" },
     { id: "matrouh", en: "Matrouh", ar: "مطروح" },
@@ -151,8 +141,7 @@ SHOP.quote = (lines, governorateId) => {
   const gov = SHOP.GOVERNORATES.find(g => g.id === governorateId);
   let delivery = null;
   if (subtotal >= SHOP.DELIVERY.freeFrom && !unpriced) delivery = 0;
-  else if (gov) delivery = gov.local ? SHOP.DELIVERY.aswan : SHOP.DELIVERY.other;
-  else if (governorateId === "other") delivery = SHOP.DELIVERY.other; // "another governorate" (not Aswan)
+  else if (gov || governorateId === "other") delivery = SHOP.DELIVERY.fee; // "other": typed in the WhatsApp chat
   // no total while any item has no price: it is agreed on WhatsApp
   return { subtotal, unpriced, delivery, total: unpriced || delivery === null ? null : subtotal + delivery };
 };

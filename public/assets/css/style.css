@@ -6,7 +6,7 @@
   --oud: #15110E;        /* Oud Black: primary, dark bands, text */
   --gold: #D4AF6A;       /* Antique Gold: logo, accents on dark */
   --burgundy: #5E1F24;   /* Gift Burgundy: ribbons, offers */
-  --bronze: #8A6A2E;     /* Bronze: accent text on light */
+  --bronze: #755821;     /* Bronze: accent text on light (dark enough to read on ivory) */
   --ivory: #EDE6DA;      /* Smoke Ivory: page ground */
   /* derived neutrals, all leaning warm toward the brand */
   --ivory-2: #F5F1E9;    /* raised surfaces on ivory */
@@ -130,7 +130,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .lang-btn { height: 38px; padding: 0 16px; border: 1px solid var(--line); border-radius: 2px; font: 400 14px/1 var(--f-ar); margin-inline-end: 8px; }
 .lang-btn:lang(en) { font-family: "Tenor Sans", sans-serif; letter-spacing: .12em; font-size: 12px; text-transform: uppercase; }
 .lang-btn:hover { border-color: var(--bronze); }
-.menu-btn { display: none; }
+.menu-btn { display: none; flex: none; }
 .mobile-nav { display: flex; flex-direction: column; padding: 8px 24px 20px; border-top: 1px solid var(--line); background: var(--ivory); }
 .mobile-nav a { padding: 14px 4px; border-bottom: 1px solid var(--line); font-size: 15px; letter-spacing: .14em; text-transform: uppercase; }
 [dir="rtl"] .mobile-nav a { letter-spacing: 0; font-size: 19px; }
@@ -305,8 +305,8 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 /* footer: compact */
 .footer { background: var(--oud); color: var(--on-dark-2); }
 .footer__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 28px; padding-top: 40px; }
-.footer h4 { font: 500 11px/1 var(--f-body); color: var(--gold); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .24em; }
-[dir="rtl"] .footer h4 { letter-spacing: 0; font: 700 16px/1 var(--f-ar); }
+.footer h3 { font: 500 11px/1 var(--f-body); color: var(--gold); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .24em; }
+[dir="rtl"] .footer h3 { letter-spacing: 0; font: 700 16px/1 var(--f-ar); }
 .footer__grid > div { display: flex; flex-direction: column; gap: 6px; font-size: 14px; align-items: flex-start; }
 [dir="rtl"] .footer__grid > div { font-size: 15px; }
 .footer__grid a:hover { color: var(--gold); }
@@ -322,7 +322,6 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 /* one line: © · credit · payment; the end padding keeps it clear of the floating WhatsApp button */
 .footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; padding-block: 14px; padding-inline-end: 96px; margin-top: 28px; border-top: 1px solid var(--line-dark); font-size: 12px; letter-spacing: .06em; }
 [dir="rtl"] .footer__bottom { letter-spacing: 0; font-size: 13px; }
-.pay { letter-spacing: .14em; opacity: .75; }
 /* developer credit */
 .credit { color: var(--on-dark-2); text-decoration: underline; text-decoration-color: var(--line-dark); text-underline-offset: 3px; transition: color .2s, text-decoration-color .2s; }
 .credit:hover { color: var(--gold); text-decoration-color: var(--gold); }
@@ -445,15 +444,6 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .done h3 { font-size: 32px; }
 .done p { color: var(--ink-2); max-width: 44ch; }
 .done bdi { white-space: nowrap; }
-/* InstaPay steps on the order screens */
-.ip { width: 100%; max-width: 440px; text-align: start; background: var(--ivory-2); border: 1px solid var(--line); border-inline-start: 3px solid var(--gold); padding: 16px 18px; }
-.ip__title { font-weight: 700; color: var(--ink) !important; margin-bottom: 8px; }
-.ip ol { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 8px; color: var(--ink-2); font-size: 15px; }
-[dir="rtl"] .ip ol { font-size: 17px; }
-.ip__addr { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; padding: 8px 10px; background: var(--paper); border: 1px solid var(--line); font: 600 16px/1.3 "Tenor Sans", sans-serif; color: var(--ink); word-break: break-all; }
-.ip__copy { flex: none; font-size: 13px; padding: 4px 10px; border: 1px solid var(--bronze); color: var(--bronze); }
-.ip__copy:hover { background: var(--bronze); color: var(--ivory); }
-.ip small { display: block; margin-top: 4px; font-size: 13px; }
 .done__icon { width: 72px; height: 72px; border-radius: 50%; background: var(--oud); color: var(--gold); display: grid; place-items: center; font: 500 30px/1 "Cinzel", serif; }
 .done__icon svg { width: 34px; height: 34px; }
 .done__icon--muted { background: var(--ivory-2); color: var(--burgundy); border: 1px solid var(--line); }
@@ -598,6 +588,23 @@ img.is-fallback { object-fit: contain !important; }
   [dir="rtl"] .wa-float { inset-inline-end: calc(16px + env(safe-area-inset-left, 0px)); }
   .wa-float svg { width: 29px; height: 29px; }
 }
+/* narrow phones: a smaller logo and tighter header, so nothing pushes the page sideways */
+@media (max-width: 400px) {
+  .header__row { gap: 2px; }
+  .header .logo { gap: 8px; }
+  .header .logo__mark { font-size: 30px; }
+  .header .logo__name { font-size: 17px; letter-spacing: .18em; }
+  .header .logo__sub { font-size: 5.5px; letter-spacing: .2em; }
+  .header .icon-btn { width: 38px; height: 40px; }
+  .header .lang-btn { padding: 0 7px; letter-spacing: .04em; }
+}
+@media (max-width: 340px) {
+  .header .logo__sub { display: none; }
+}
+/* comfortable tap targets for small text links */
+.footer a:not(.btn), .legal-top__nav a, .legal__other a, .legal-foot a { display: inline-block; padding-block: 4px; }
+.link { padding: 4px 2px; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

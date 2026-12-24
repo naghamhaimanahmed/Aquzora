@@ -4,7 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Atr · Maison de Parfum</title>
-  <meta name="description" content="عطر، دار عطور: عطور وأطقم هدايا أصلية من عساف ولافيرن وريف ودخون الإماراتية وأوسما، من أسوان مع توصيل لكل مصر. Atr, Maison de Parfum: authentic perfumes and gift sets from Assaf, Laverne, Reef, Dkhoon AlEmiratia and Osma, from Aswan, delivered across Egypt.">
+  <meta name="description" content="عطر، دار عطور: عطور وأطقم هدايا أصلية من عساف ولافيرن وريف ودخون الإماراتية وأوسما، مع توصيل لكل محافظات مصر. Atr, Maison de Parfum: authentic perfumes and gift sets from Assaf, Laverne, Reef, Dkhoon AlEmiratia and Osma, delivered all over Egypt.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="عطر · Atr · Maison de Parfum">
+  <meta property="og:description" content="عطور وأطقم هدايا أصلية، مع توصيل لكل محافظات مصر. Authentic perfumes and gift sets, delivered all over Egypt.">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://atr-perfumes.netlify.app/">
+  <meta property="og:image" content="https://atr-perfumes.netlify.app/assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#15110E">
   <!-- brand fonts are self-hosted; the ones needed for the first screen load first -->
   <link rel="preload" href="assets/fonts/amiri-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,7 +28,7 @@
   <a class="skip" href="#collection" data-i18n="skip">انتقل إلى المجموعة</a>
 
   <div class="announce" role="note">
-    <span data-i18n="announce">توصيل مجاني لكل مصر للطلبات فوق ٢٬٠٠٠ جنيه · الدفع عبر إنستاباي</span>
+    <span data-i18n="announce">توصيل لكل محافظات مصر · مجاني للطلبات فوق ٢٬٠٠٠ جنيه</span>
   </div>
 
   <header class="header" id="top">
@@ -29,9 +37,9 @@
         <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
 
-      <a href="#top" class="logo" aria-label="Atr, Maison de Parfum">
-        <span class="logo__mark" lang="ar" aria-hidden="true">عطر</span>
-        <span class="logo__word" aria-hidden="true"><span class="logo__name">ATR</span><span class="logo__sub">Maison de Parfum</span></span>
+      <a href="#top" class="logo">
+        <span class="logo__mark" lang="ar">عطر</span>
+        <span class="logo__word"><span class="logo__name">ATR</span><span class="logo__sub">Maison de Parfum</span></span>
       </a>
 
       <nav class="nav" aria-label="Main">
@@ -68,7 +76,7 @@
     <section class="hero">
       <div class="container hero__inner">
         <div class="hero__copy">
-          <p class="eyebrow" data-i18n="hero.eyebrow">دار عطور · أسوان</p>
+          <p class="eyebrow" data-i18n="hero.eyebrow">دار عطور · مصر</p>
           <h1 data-i18n="hero.title">إرثٌ في كل قطرة.</h1>
           <p class="hero__alt" data-i18n="hero.alt" lang="en">Heritage in every drop.</p>
           <p class="hero__lead" data-i18n="hero.lead">عطر بيتٌ للعود والعنبر والورد، صُنع ليُهدى: كل زجاجة كأنها هدية من سوقٍ قديم، مغلّفة لليوم.</p>
@@ -79,11 +87,11 @@
           <ul class="hero__trust">
             <li><strong>100%</strong> <span data-i18n="hero.t1">أصلي</span></li>
             <li><strong>27</strong> <span data-i18n="hero.t2">محافظة</span></li>
-            <li><strong id="statCount">83</strong> <span data-i18n="hero.t3">منتج متوفر</span></li>
+            <li><strong id="statCount">56</strong> <span data-i18n="hero.t3">منتج متوفر</span></li>
           </ul>
         </div>
         <figure class="hero__art">
-          <button class="arch" id="heroArch"><picture><source id="heroWebp" type="image/webp" srcset="assets/img/collection/os01.webp"><img id="heroImg" data-code="OS01" src="assets/img/collection/os01.jpg" alt="Rouge" width="1000" height="1000" fetchpriority="high" decoding="async"></picture></button>
+          <button class="arch" id="heroArch"><picture><source id="heroWebp" type="image/webp" srcset="assets/img/collection/thumb/os01.webp 480w, assets/img/collection/os01.webp 1000w" sizes="(max-width: 760px) 230px, 420px"><img id="heroImg" data-code="OS01" src="assets/img/collection/os01.jpg" alt="Rouge" width="1000" height="1000" fetchpriority="high" decoding="async"></picture></button>
           <figcaption><strong id="heroName"></strong><small id="heroBrand"></small></figcaption>
         </figure>
       </div>
@@ -119,7 +127,7 @@
       <div class="film__shade" aria-hidden="true"></div>
       <div class="container film__copy">
         <h2 id="filmTitle" data-i18n="film.title">عطرك… توقيعك</h2>
-        <p class="film__sub" data-i18n="film.sub">عطور أصلية من أعرق الدور العربية، تصلك من أسوان إلى باب بيتك.</p>
+        <p class="film__sub" data-i18n="film.sub">عطور أصلية من أعرق الدور العربية، تصلك إلى باب بيتك أينما كنت في مصر.</p>
         <a href="#collection" class="btn btn--gold" data-i18n="film.cta">تصفّح المجموعة</a>
       </div>
     </section>
@@ -156,11 +164,11 @@
             </li>
             <li>
               <span class="features__icon"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span>
-              <div><h3 data-i18n="f2.t">توصيل سريع</h3><p data-i18n="f2.d">نشحن من أسوان لكل محافظات مصر الـ٢٧: ١–٢ يوم عمل داخل أسوان و٢–٤ أيام لباقي المحافظات. رسوم التوصيل ٥٠ جنيه داخل أسوان و١٠٠ جنيه لباقي المحافظات، ومجاني فوق ٢٬٠٠٠ جنيه.</p></div>
+              <div><h3 data-i18n="f2.t">توصيل سريع</h3><p data-i18n="f2.d">نشحن إلى كل محافظات مصر الـ٢٧ خلال ٢–٤ أيام. رسوم التوصيل ١٠٠ جنيه، ومجاناً للطلبات من ٢٬٠٠٠ جنيه فأكثر.</p></div>
             </li>
             <li>
               <span class="features__icon"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19.2L4 20z"/></svg></span>
-              <div><h3 data-i18n="f3.t">طلب سهل</h3><p data-i18n="f3.d">اطلب عبر واتساب في رسائل قليلة، وادفع بسهولة عبر إنستاباي.</p></div>
+              <div><h3 data-i18n="f3.t">طلب سهل</h3><p data-i18n="f3.d">اطلب عبر واتساب في رسائل قليلة.</p></div>
             </li>
           </ul>
         </div>
@@ -201,28 +209,28 @@
     <div class="lattice" aria-hidden="true"></div>
     <div class="container footer__grid">
       <div>
-        <a href="#top" class="logo logo--dark logo--lg" aria-label="Atr, Maison de Parfum">
-          <span class="logo__mark" lang="ar" aria-hidden="true">عطر</span>
-          <span class="logo__word" aria-hidden="true"><span class="logo__name">ATR</span><span class="logo__sub">Maison de Parfum</span></span>
+        <a href="#top" class="logo logo--dark logo--lg">
+          <span class="logo__mark" lang="ar">عطر</span>
+          <span class="logo__word"><span class="logo__name">ATR</span><span class="logo__sub">Maison de Parfum</span></span>
         </a>
         <p class="footer__tag" lang="ar">إرثٌ في كل قطرة</p>
-        <p class="footer__about" data-i18n="footer.about">من أسوان: عطور وأطقم هدايا أصلية، مختارة بحب وتصلك في كل مصر.</p>
+        <p class="footer__about" data-i18n="footer.about">عطور وأطقم هدايا أصلية، مختارة بحب وتصلك في كل مصر.</p>
       </div>
       <div>
-        <h4 data-i18n="footer.shop">تسوّق</h4>
+        <h3 data-i18n="footer.shop">تسوّق</h3>
         <a href="#collection" data-gal-link="all" data-i18n="nav.all">المجموعة</a>
         <a href="#collection" data-gal-link="perfume" data-i18n="nav.perfume">العطور</a>
         <a href="#collection" data-gal-link="sets" data-i18n="nav.sets">أطقم الهدايا</a>
       </div>
       <div>
-        <h4 data-i18n="footer.help">مساعدة</h4>
-        <span data-i18n="footer.delivery">التوصيل: ١–٢ يوم عمل داخل أسوان، ٢–٤ أيام لباقي المحافظات</span>
+        <h3 data-i18n="footer.help">مساعدة</h3>
+        <span data-i18n="footer.delivery">التوصيل لكل مصر خلال ٢–٤ أيام</span>
         <a href="terms.html" data-i18n="footer.terms">الشروط والأحكام</a>
         <a href="privacy.html" data-i18n="footer.privacy">سياسة الخصوصية</a>
       </div>
       <div>
-        <h4 data-i18n="footer.contact">تواصل معنا</h4>
-        <span data-i18n="footer.place">أسوان، مصر</span>
+        <h3 data-i18n="footer.contact">تواصل معنا</h3>
+        <span data-i18n="footer.place">مصر</span>
         <span data-i18n="footer.hours">يومياً من ١٠ صباحاً حتى ١٠ مساءً</span>
         <a href="https://wa.me/201289555608" target="_blank" rel="noopener" class="footer__phone">+20 128 955 5608</a>
         <a class="btn btn--wa" data-wa-contact href="https://wa.me/201289555608" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19.2L4 20z"/></svg><span data-i18n="footer.wa">راسلنا على واتساب</span></a>
@@ -230,7 +238,6 @@
     </div>
     <div class="container footer__bottom">
       <span>© <span id="year"></span> Atr · Maison de Parfum. <span data-i18n="footer.rights">جميع الحقوق محفوظة.</span></span>
-      <span class="pay">InstaPay · إنستاباي</span>
       <a class="credit" href="https://nexuscodes.tech/" target="_blank" rel="noopener" data-i18n="footer.credit">تصميم وتطوير: شركة Nexus لتطوير البرمجيات</a>
     </div>
   </footer>
@@ -251,7 +258,7 @@
   <!-- Overlay, photo viewer, search -->
   <div class="overlay" id="overlay" hidden></div>
 
-  <aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
     <div class="drawer__head">
       <h3 id="cartTitle">سلة التسوق</h3>
       <button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -259,7 +266,7 @@
     <div class="ship-bar" id="shipBar" hidden></div>
     <div class="drawer__body" id="cartItems"></div>
     <div class="drawer__foot" id="cartFoot"></div>
-  </aside>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
