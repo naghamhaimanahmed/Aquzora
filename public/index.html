@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Atr · Maison de Parfum</title>
   <meta name="description" content="عطر، دار عطور: عطور وأطقم هدايا أصلية من عساف ولافيرن وريف ودخون الإماراتية وأوسما، مع توصيل لكل محافظات مصر. Atr, Maison de Parfum: authentic perfumes and gift sets from Assaf, Laverne, Reef, Dkhoon AlEmiratia and Osma, delivered all over Egypt.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="عطر · Atr · Maison de Parfum">
+  <meta property="og:description" content="عطور وأطقم هدايا أصلية، مع توصيل لكل محافظات مصر. Authentic perfumes and gift sets, delivered all over Egypt.">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:locale:alternate" content="en_US">
+  <!-- once the domain is live, make this a full address (https://.../assets/img/share.jpg) -->
+  <meta property="og:image" content="assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#15110E">
   <!-- brand fonts are self-hosted; the ones needed for the first screen load first -->
   <link rel="preload" href="assets/fonts/amiri-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,9 +37,9 @@
         <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
 
-      <a href="#top" class="logo" aria-label="Atr, Maison de Parfum">
-        <span class="logo__mark" lang="ar" aria-hidden="true">عطر</span>
-        <span class="logo__word" aria-hidden="true"><span class="logo__name">ATR</span><span class="logo__sub">Maison de Parfum</span></span>
+      <a href="#top" class="logo">
+        <span class="logo__mark" lang="ar">عطر</span>
+        <span class="logo__word"><span class="logo__name">ATR</span><span class="logo__sub">Maison de Parfum</span></span>
       </a>
 
       <nav class="nav" aria-label="Main">
@@ -79,11 +87,11 @@
           <ul class="hero__trust">
             <li><strong>100%</strong> <span data-i18n="hero.t1">أصلي</span></li>
             <li><strong>27</strong> <span data-i18n="hero.t2">محافظة</span></li>
-            <li><strong id="statCount">83</strong> <span data-i18n="hero.t3">منتج متوفر</span></li>
+            <li><strong id="statCount">56</strong> <span data-i18n="hero.t3">منتج متوفر</span></li>
           </ul>
         </div>
         <figure class="hero__art">
-          <button class="arch" id="heroArch"><picture><source id="heroWebp" type="image/webp" srcset="assets/img/collection/os01.webp"><img id="heroImg" data-code="OS01" src="assets/img/collection/os01.jpg" alt="Rouge" width="1000" height="1000" fetchpriority="high" decoding="async"></picture></button>
+          <button class="arch" id="heroArch"><picture><source id="heroWebp" type="image/webp" srcset="assets/img/collection/thumb/os01.webp 480w, assets/img/collection/os01.webp 1000w" sizes="(max-width: 760px) 230px, 420px"><img id="heroImg" data-code="OS01" src="assets/img/collection/os01.jpg" alt="Rouge" width="1000" height="1000" fetchpriority="high" decoding="async"></picture></button>
           <figcaption><strong id="heroName"></strong><small id="heroBrand"></small></figcaption>
         </figure>
       </div>
@@ -201,27 +209,27 @@
     <div class="lattice" aria-hidden="true"></div>
     <div class="container footer__grid">
       <div>
-        <a href="#top" class="logo logo--dark logo--lg" aria-label="Atr, Maison de Parfum">
-          <span class="logo__mark" lang="ar" aria-hidden="true">عطر</span>
-          <span class="logo__word" aria-hidden="true"><span class="logo__name">ATR</span><span class="logo__sub">Maison de Parfum</span></span>
+        <a href="#top" class="logo logo--dark logo--lg">
+          <span class="logo__mark" lang="ar">عطر</span>
+          <span class="logo__word"><span class="logo__name">ATR</span><span class="logo__sub">Maison de Parfum</span></span>
         </a>
         <p class="footer__tag" lang="ar">إرثٌ في كل قطرة</p>
         <p class="footer__about" data-i18n="footer.about">عطور وأطقم هدايا أصلية، مختارة بحب وتصلك في كل مصر.</p>
       </div>
       <div>
-        <h4 data-i18n="footer.shop">تسوّق</h4>
+        <h3 data-i18n="footer.shop">تسوّق</h3>
         <a href="#collection" data-gal-link="all" data-i18n="nav.all">المجموعة</a>
         <a href="#collection" data-gal-link="perfume" data-i18n="nav.perfume">العطور</a>
         <a href="#collection" data-gal-link="sets" data-i18n="nav.sets">أطقم الهدايا</a>
       </div>
       <div>
-        <h4 data-i18n="footer.help">مساعدة</h4>
+        <h3 data-i18n="footer.help">مساعدة</h3>
         <span data-i18n="footer.delivery">التوصيل لكل مصر خلال ٢–٤ أيام</span>
         <a href="terms.html" data-i18n="footer.terms">الشروط والأحكام</a>
         <a href="privacy.html" data-i18n="footer.privacy">سياسة الخصوصية</a>
       </div>
       <div>
-        <h4 data-i18n="footer.contact">تواصل معنا</h4>
+        <h3 data-i18n="footer.contact">تواصل معنا</h3>
         <span data-i18n="footer.place">مصر</span>
         <span data-i18n="footer.hours">يومياً من ١٠ صباحاً حتى ١٠ مساءً</span>
         <a href="https://wa.me/201289555608" target="_blank" rel="noopener" class="footer__phone">+20 128 955 5608</a>
@@ -250,7 +258,7 @@
   <!-- Overlay, photo viewer, search -->
   <div class="overlay" id="overlay" hidden></div>
 
-  <aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
     <div class="drawer__head">
       <h3 id="cartTitle">سلة التسوق</h3>
       <button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -258,7 +266,7 @@
     <div class="ship-bar" id="shipBar" hidden></div>
     <div class="drawer__body" id="cartItems"></div>
     <div class="drawer__foot" id="cartFoot"></div>
-  </aside>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

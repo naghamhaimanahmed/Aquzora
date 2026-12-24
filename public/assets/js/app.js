@@ -124,7 +124,7 @@
     if (!it) { $(".hero__art").hidden = true; return; }
     const img = $("#heroImg");
     // index.html already names the hero photo so the browser fetches it first; update it only if HERO_PHOTO changes
-    if (img.dataset.code !== it.code) { $("#heroWebp").srcset = galSrc(it, "full", "webp"); img.src = galSrc(it); img.dataset.code = it.code; }
+    if (img.dataset.code !== it.code) { $("#heroWebp").srcset = `${galSrc(it, "thumb", "webp")} 480w, ${galSrc(it, "full", "webp")} 1000w`; img.src = galSrc(it); img.dataset.code = it.code; }
     img.alt = galTitle(it);
     $("#heroArch").setAttribute("aria-label", `${t("hero.view")}: ${galTitle(it)}`);
     $("#heroName").textContent = galTitle(it);
@@ -145,7 +145,7 @@
 
   function renderGallery() {
     const list = galList(), shown = list.slice(0, state.gal.shown);
-    $("#gal").innerHTML = shown.map((it, i) => `<button class="gal__item" data-gal="${i}" aria-label="${t("gal.view")}: ${esc(galTitle(it))}">
+    $("#gal").innerHTML = shown.map((it, i) => `<button class="gal__item" data-gal="${i}">
       ${it.type === "set" ? `<span class="ribbon">${t("gal.type.set")}</span>` : ""}
       <span class="gal__img">${pic(it, "thumb", `alt="${esc(galTitle(it))}" width="480" height="480" loading="lazy" decoding="async"`)}</span>
       <span class="gal__cap"><strong>${esc(galTitle(it))}</strong><small>${esc([galSub(it), sizeLabel(detailsOf(it.code))].filter(Boolean).join(" · "))}</small><span class="gal__price ${SHOP.priceOf(it.code) === null ? "is-ask" : ""}">${priceLabel(it.code)}</span></span>
@@ -229,6 +229,7 @@
   function renderCounts() {
     const n = cartCount();
     $$("[data-count='cart']").forEach(el => { el.textContent = n; el.hidden = !n; });
+    $(".header [data-cart-open]").setAttribute("aria-label", n ? `${t("cart.open")} (${n})` : t("cart.open"));
   }
 
   function renderCart() {
@@ -588,6 +589,14 @@
   $("#overlay").addEventListener("click", () => closeLayer());
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") { closeLayer(); closeMenu(); }
+    // Tab stays inside an open window (cart, product, checkout, search) instead of reaching the page behind it
+    if (e.key === "Tab" && openEl) {
+      const items = $$("a[href], button, input, select, textarea", openEl).filter(x => !x.disabled && x.getClientRects().length);
+      const first = items[0], last = items[items.length - 1], inside = openEl.contains(document.activeElement);
+      if (first && (e.shiftKey ? !inside || document.activeElement === first : !inside || document.activeElement === last)) {
+        e.preventDefault(); (e.shiftKey ? last : first).focus();
+      }
+    }
     if (galOpen() && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
       const fwd = (e.key === "ArrowRight") !== (state.lang === "ar");
       galView(state.gal.at + (fwd ? 1 : -1));
@@ -662,8 +671,10 @@
       v.replaceChildren(...sources);
       v.load();
     };
-    const poster = () => { v.poster = `${phone.matches ? v.dataset.mobile : v.dataset.desktop}-poster.webp`; };
-    poster();
+    let near = !("IntersectionObserver" in window);
+    const poster = () => { if (near) v.poster = `${phone.matches ? v.dataset.mobile : v.dataset.desktop}-poster.webp`; };
+    if (near) poster();
+    else new IntersectionObserver(([e], io) => { if (e.isIntersecting) { near = true; poster(); io.disconnect(); } }, { rootMargin: "600px 0px" }).observe(v);
     phone.addEventListener("change", () => { poster(); if (loaded) { load(); if (visible) v.play().catch(() => {}); } });
     if (still || !("IntersectionObserver" in window)) return;
     new IntersectionObserver(([e]) => {
