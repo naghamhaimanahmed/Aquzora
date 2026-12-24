@@ -56,7 +56,7 @@ https://nexuscodes.tech
 ```
 
 ## Facebook
-الملف: `nexus-film-ar-vo-4k.mp4` · الغلاف: `nexus-film-ar-cover.jpg`
+الملف: `nexus-film-ar-vo-linkedin.mp4` (4:5) · الغلاف: `nexus-film-ar-linkedin-cover.jpg`
 
 ```text
 لسه تبيع من الرسائل وتكتب الأسعار لكل زبون بنفسك؟ 😮‍💨
